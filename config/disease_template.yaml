@@ -1,0 +1,74 @@
+# Template configuration file for rare disease population modeling
+# Copy this file and modify the parameters for your specific disease
+
+disease:
+  name: "Disease Name"
+  description: "Brief description of the disease"
+
+  # Year when the disease was first characterized or gene discovered
+  # Set to null if disease was known since ancient times
+  discovery_year: 1950
+
+  # Birth incidence rate (cases per live birth)
+  # Example: 1 in 500,000 = 0.000002
+  incidence_rate: 0.000002
+
+  # Disease characteristics
+  inheritance_pattern: "X-linked"  # Options: "X-linked", "autosomal_recessive", "autosomal_dominant", "sporadic"
+  affects_sex: "male"  # Options: "male", "female", "both"
+
+survival:
+  # Distribution type for survival modeling
+  distribution: "weibull"  # Currently only "weibull" is supported
+
+  # Weibull distribution parameters
+  # Shape parameter (k): controls the shape of the distribution
+  #   k < 1: decreasing hazard rate over time
+  #   k = 1: constant hazard rate (exponential distribution)
+  #   k > 1: increasing hazard rate over time
+  shape: 2.0
+
+  # Scale parameter (λ): affects the average survival time
+  # Higher values = longer average survival
+  scale: 40.0
+
+detection:
+  # Minimum HDI threshold for any detection to occur
+  # Countries below this HDI are assumed to have no diagnostic capacity
+  hdi_floor: 0.15
+
+  # Whether to use HDI to model underreporting and detection probability
+  # true: Detection probability increases with HDI
+  # false: Assumes perfect detection in all countries above hdi_floor
+  hdi_impact: true
+
+  # Reference year when HDI data becomes available (usually 1990)
+  hdi_reference_year: 1990
+
+simulation:
+  # Time range for simulation
+  start_year: 1950
+  end_year: 2060
+
+  # Random seed for reproducibility (set to null for random results)
+  random_seed: 42
+
+  # HDI projection parameters
+  hdi_projection:
+    # Default annual growth rate for countries with missing data
+    default_growth_rate: 0.005  # 0.5% per year
+
+    # Maximum HDI value (cap)
+    max_hdi: 1.0
+
+output:
+  # Output directory for results
+  output_dir: "./data/output"
+
+  # Visualization settings
+  generate_plots: true
+  plot_format: "png"  # Options: "png", "html", "both"
+
+  # Export settings
+  export_timeline: true  # Export full patient timeline
+  export_summary: true   # Export summary statistics

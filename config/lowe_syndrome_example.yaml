@@ -1,0 +1,54 @@
+# Lowe Syndrome Population Model Configuration
+# Based on published literature and clinical observations
+
+disease:
+  name: "Lowe Syndrome"
+  description: "Oculocerebrorenal syndrome of Lowe (OCRL) - X-linked genetic disorder affecting eyes, brain, and kidneys"
+
+  # Lowe syndrome was first characterized by Charles Lowe in 1952
+  # OCRL gene discovered in 1992
+  discovery_year: 1952
+
+  # Reported incidence: approximately 1 in 500,000 live births
+  # Source: Various epidemiological studies
+  incidence_rate: 0.000002
+
+  inheritance_pattern: "X-linked"
+  affects_sex: "male"  # Primarily affects males; females are carriers
+
+survival:
+  distribution: "weibull"
+
+  # Survival parameters based on clinical data
+  # Median survival approximately 31-35 years
+  # Source: Clinical literature and patient registries
+  shape: 2.0
+  scale: 28.0
+
+detection:
+  # Minimum healthcare capacity for diagnosis
+  hdi_floor: 0.15
+
+  # Detection highly dependent on healthcare infrastructure
+  # Requires biochemical testing, genetic testing, and specialist care
+  hdi_impact: true
+
+  hdi_reference_year: 1990
+
+simulation:
+  start_year: 1950
+  end_year: 2060
+
+  # Fixed seed for reproducibility
+  random_seed: 42
+
+  hdi_projection:
+    default_growth_rate: 0.005
+    max_hdi: 1.0
+
+output:
+  output_dir: "./data/output/lowe_syndrome"
+  generate_plots: true
+  plot_format: "both"
+  export_timeline: true
+  export_summary: true
